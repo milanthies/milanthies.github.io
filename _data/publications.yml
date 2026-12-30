@@ -27,6 +27,15 @@
 #   note      optional: a short remark, e.g. your role in a report
 #   lang      optional: "de" or "fr" if the title is not in English
 #   links     label + url pairs, as many as you like
+#
+# Optional figure (shown on Home and Research, beside the paper's text):
+#   image     file name of a figure in assets/img/papers/, e.g.
+#             "2025-state-intervention.png" (PNG, 1200 x 900 pixels)
+#   alt       one sentence for screen readers on what the figure draws,
+#             e.g. "Line chart: one grey line per EU member state, Germany in blue."
+#   caption   one or two sentences on what to look at
+#   credit    optional, e.g. "Redrawn from the article's data."
+# Only show a figure that the published paper itself supports. See README.md.
 # ---------------------------------------------------------------------------
 
 # --- Journal articles -------------------------------------------------------

@@ -71,6 +71,23 @@ Open `_data/publications.yml`, copy an entry of the same kind and paste it above
 - `summary`: your own words for readers outside the subfield. To show the full abstract as well, add an `abstract:` field in the same form; it appears behind an "Abstract" toggle.
 - The first link is also the link on the title.
 
+### Add a figure to a paper
+
+A paper can have one figure, shown beside its text on Home and on Research. Use it only for a result the published paper itself shows, redrawn plainly from your own data; a paper without such a figure stays text-only, which looks deliberate.
+
+1. Make the figure in R with `_dev/figures/site-figure-style.R`. It sets the site's look: white background, greys for context, the colour of the paper's theme for what matters, Fira Sans, and the size the site expects (1200 × 900 pixels). An example is at the top of the file.
+2. Upload the PNG into `assets/img/papers/`, named like `2025-state-intervention.png`.
+3. In `_data/publications.yml`, add four lines to the paper:
+
+```yaml
+  image: "2025-state-intervention.png"
+  alt: "Line chart: one grey line per EU member state, 2005 to 2022, Germany in blue."
+  caption: "One or two sentences that say what to look at."
+  credit: "Redrawn from the article's data."
+```
+
+`alt` describes what is drawn, for people who cannot see the image; `caption` says what the reader should notice. Ask your co-authors before you show a figure from a joint paper. To remove a figure, delete the four lines.
+
 ### Add a working paper, or mark one as published
 
 A paper with a `status` line is listed under "Work in progress":
@@ -174,6 +191,7 @@ and open `http://localhost:4000`. The `Gemfile` exists only for this.
 - `_layouts/` and `_includes/` turn pages and lists into HTML. You only need them to change how something is displayed.
 - `assets/css/main.css` is the whole design. Colours, typefaces and measures are defined at the very top, under "Settings"; change them there and they change everywhere.
 - `assets/fonts/` holds the typefaces (Vollkorn and Fira Sans, SIL Open Font License), so the site loads nothing from other servers.
+- `assets/img/papers/` holds the figures of papers; `_dev/figures/site-figure-style.R` makes them in the site's style.
 - `assets/img/` holds the favicon, the portrait and `social-card.png`, the picture shown when someone shares a link to the site. Its source is `_dev/social-card.html`.
 - The site uses no JavaScript, no cookies and no analytics, and it needs no plugins: GitHub Pages builds it as it is.
 

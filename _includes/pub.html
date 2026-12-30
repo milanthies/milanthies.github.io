@@ -1,5 +1,5 @@
 {%- comment -%}
-  One paper, with summary and links.
+  One paper, with summary, links and, if the paper has an image, its figure.
   Use: {% include pub.html pub=paper level=3 %}
 {%- endcomment -%}
 {%- assign p = include.pub -%}
@@ -12,7 +12,7 @@
 {%- endfor -%}
 {%- assign first_link = p.links | first -%}
 {%- capture title -%}{{ p.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}{%- endcapture -%}
-<li class="pub mark-{{ colour }}">
+<li class="pub mark-{{ colour }}{% if p.image %} has-figure{% endif %}">
   <h{{ level }} class="pub-title"{% if p.lang %} lang="{{ p.lang }}"{% endif %}>
     {%- if first_link -%}
       <a href="{{ first_link.url }}">{{ title }}</a>
@@ -38,23 +38,37 @@
       {%- if p.year %}, {{ p.year }}{% endif %}.
     {%- endif -%}
   </p>
-  {%- if p.summary %}
-  <div class="pub-summary">{{ p.summary | markdownify }}</div>
+  {%- if p.image %}
+  {%- capture src %}{{ '/assets/img/papers/' | append: p.image | relative_url }}{% endcapture %}
+  <figure class="pub-figure">
+    <a href="{{ src }}"><img src="{{ src }}" alt="{{ p.alt | default: '' | escape }}" width="1200" height="900" loading="lazy"></a>
+    {%- if p.caption or p.credit %}
+    <figcaption>
+      {%- if p.caption %}{{ p.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% endif %}
+      {%- if p.credit %} {{ p.credit | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% endif -%}
+    </figcaption>
+    {%- endif %}
+  </figure>
   {%- endif %}
-  {%- if p.note %}
-  <div class="pub-summary">{{ p.note | markdownify }}</div>
-  {%- endif %}
-  {%- if p.abstract and p.abstract != "" %}
-  <details class="pub-abstract">
-    <summary>Abstract</summary>
-    {{ p.abstract | markdownify }}
-  </details>
-  {%- endif %}
-  {%- if p.links %}
-  <p class="pub-links">
-    {%- for link in p.links %}
-    <a href="{{ link.url }}">{{ link.label }}</a>
-    {%- endfor %}
-  </p>
-  {%- endif %}
+  <div class="pub-rest">
+    {%- if p.summary %}
+    <div class="pub-summary">{{ p.summary | markdownify }}</div>
+    {%- endif %}
+    {%- if p.note %}
+    <div class="pub-summary">{{ p.note | markdownify }}</div>
+    {%- endif %}
+    {%- if p.abstract and p.abstract != "" %}
+    <details class="pub-abstract">
+      <summary>Abstract</summary>
+      {{ p.abstract | markdownify }}
+    </details>
+    {%- endif %}
+    {%- if p.links %}
+    <p class="pub-links">
+      {%- for link in p.links %}
+      <a href="{{ link.url }}">{{ link.label }}</a>
+      {%- endfor %}
+    </p>
+    {%- endif %}
+  </div>
 </li>

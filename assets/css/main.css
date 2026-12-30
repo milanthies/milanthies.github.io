@@ -41,6 +41,7 @@
   --gap:        3.5rem;
   --text-col:   43rem;
   --measure:    38rem;   /* longest comfortable line of running text */
+  --figure-col: 17rem;   /* width of a paper's figure beside its text */
 }
 
 /* The marks: one colour per research theme (see _data/research.yml). */
@@ -384,6 +385,28 @@ pre code { background: none; padding: 0; }
 .pub-abstract { margin-top: .5rem; font-size: .98rem; }
 .pub-abstract summary { cursor: pointer; width: fit-content; text-decoration: underline; text-decoration-color: #8f8f8f; text-underline-offset: .19em; }
 .pub-abstract p { margin: .6rem 0 0; max-width: var(--measure); color: var(--graphite); }
+
+/* A paper with a figure: the title runs across the whole entry, then the text
+   on the left and the figure on the right. On phones everything stacks:
+   title, authors, figure, caption, summary, links. */
+.pub-figure { margin: .65rem 0 .9rem; max-width: 26rem; }
+.pub-figure a { display: block; }
+.pub-figure img { display: block; width: 100%; height: auto; }
+.pub-figure figcaption { margin-top: .5rem; font-size: .85rem; line-height: 1.45; color: var(--graphite); }
+@media (min-width: 50.01rem) {
+  .pub.has-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--figure-col);
+    grid-template-areas: "title title" "meta figure" "rest figure";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1.75rem;
+    align-items: start;
+  }
+  .has-figure > .pub-title  { grid-area: title; }
+  .has-figure > .pub-meta   { grid-area: meta; }
+  .has-figure > .pub-rest   { grid-area: rest; }
+  .has-figure > .pub-figure { grid-area: figure; margin: .15rem 0 0; max-width: none; }
+}
 
 /* Dated rows: period on the left, entry on the right. */
 .rows { list-style: none; margin: 0; padding: 0; }
