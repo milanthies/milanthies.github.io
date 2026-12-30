@@ -32,7 +32,7 @@ site_colours <- c(
   rule       = "#d6d6d6"   # gridlines
 )
 
-theme_site <- function(base_size = 13, base_family = "Fira Sans") {
+theme_site <- function(base_size = 15, base_family = "Fira Sans") {
   theme_minimal(base_size = base_size, base_family = base_family) %+replace%
     theme(
       plot.background    = element_rect(fill = "white", colour = NA),
@@ -59,7 +59,7 @@ theme_site <- function(base_size = 13, base_family = "Fira Sans") {
 # Labels placed beyond the last year need room: add
 #   coord_cartesian(clip = "off")
 # and widen the right margin with  theme(plot.margin = margin(10, 60, 8, 8)).
-site_label <- function(x, y, label, colour = site_colours[["graphite"]], size = 13, ...) {
+site_label <- function(x, y, label, colour = site_colours[["graphite"]], size = 15, ...) {
   annotate("text", x = x, y = y, label = label, colour = colour, hjust = 0,
            family = "Fira Sans", size = size / .pt, ...)
 }
